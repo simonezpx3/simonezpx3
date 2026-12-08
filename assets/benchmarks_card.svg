@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" role="img" aria-label="Benchmark Highlights: 35B MoE 89.5 tok/s, 1M RAG 162.8 us, and 10M RAG 296.4 us">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" role="img" aria-label="Benchmark Highlights: 35B MoE 89.5 tok/s, 35B Lazy MoE 48.0 tok/s, 1M RAG 163 us, and 10M RAG 296 us">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#090d14"/>
@@ -12,12 +12,12 @@
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
       .title { font-size: 18px; font-weight: 700; fill: #e2e8f0; letter-spacing: 0.06em; }
       .subtitle { font-size: 13px; fill: #64748b; letter-spacing: 0.03em; }
-      .tierTag { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
-      .tierName { font-size: 16px; font-weight: 700; fill: #f1f5f9; }
-      .hero { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
-      .metric { font-size: 13px; font-weight: 600; }
-      .body { font-size: 14px; fill: #cbd5e1; }
-      .submono { font-size: 13px; fill: #94a3b8; }
+      .tierTag { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+      .tierName { font-size: 13.5px; font-weight: 700; fill: #f1f5f9; }
+      .hero { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+      .metric { font-size: 11.5px; font-weight: 600; }
+      .body { font-size: 12px; fill: #cbd5e1; }
+      .submono { font-size: 11px; fill: #94a3b8; }
     </style>
   </defs>
 
@@ -32,30 +32,43 @@
   <rect x="744" y="21" width="184" height="28" rx="5" fill="#0f2922" stroke="#10b981" stroke-width="1"/>
   <text x="836" y="40" text-anchor="middle" class="mono metric" fill="#34d399">EMPIRICAL RESULTS</text>
 
-  <!-- Split Row: 2 x 436px boxes matching neural_hive_arch.svg -->
+  <!-- 3-Column Row: 3 x 288px boxes with 16px gaps matching 896px inner width -->
   <g transform="translate(32, 78)">
-    <!-- Left Card: 35B MoE -->
-    <rect width="436" height="144" rx="8" fill="#131c2b" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="18" y="36" class="sans tierTag" fill="#38bdf8">35B MoE</text>
-    <text x="418" y="36" text-anchor="end" class="sans hero" fill="#38bdf8">89.5 tok/s</text>
+    <!-- Card 1: 35B MoE -->
+    <rect width="288" height="144" rx="8" fill="#131c2b" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="14" y="34" class="sans tierTag" fill="#38bdf8">35B MoE</text>
+    <text x="274" y="34" text-anchor="end" class="sans hero" fill="#38bdf8">89.5 tok/s</text>
 
-    <text x="18" y="66" class="sans tierName">8 GB VRAM + DDR5 Spillover</text>
-    <text x="418" y="66" text-anchor="end" class="mono metric" fill="#7dd3fc">vs. 30–50 native</text>
+    <text x="14" y="64" class="sans tierName">8 GB VRAM + DDR5</text>
+    <text x="274" y="64" text-anchor="end" class="mono metric" fill="#7dd3fc">vs. 30–50 native</text>
 
-    <text x="18" y="96" class="sans body">A 35B Q4 model (~20 GB) spills &gt;12 GB into RAM.</text>
-    <text x="18" y="120" class="mono submono">vcache-run -c 2-7 + NTA stops L3 thrashing.</text>
+    <text x="14" y="96" class="sans body">Qwen3.8-35B (~20 GB) spills &gt;12 GB.</text>
+    <text x="14" y="120" class="mono submono">vcache-run -c 2-7 + NTA</text>
 
-    <!-- Right Card: 1M-Vector RAG -->
-    <g transform="translate(460, 0)">
-      <rect width="436" height="144" rx="8" fill="#11221c" stroke="#34d399" stroke-width="1.4"/>
-      <text x="18" y="36" class="sans tierTag" fill="#34d399">1M / 10M RAG</text>
-      <text x="418" y="36" text-anchor="end" class="sans hero" fill="#34d399">163 / 296 µs</text>
+    <!-- Card 2: 35B Lazy MoE -->
+    <g transform="translate(304, 0)">
+      <rect width="288" height="144" rx="8" fill="#1f170d" stroke="#f59e0b" stroke-width="1.2"/>
+      <text x="14" y="34" class="sans tierTag" fill="#f59e0b">35B Lazy MoE</text>
+      <text x="274" y="34" text-anchor="end" class="sans hero" fill="#f59e0b">48.0 tok/s</text>
 
-      <text x="18" y="66" class="sans tierName">L3 + RaBitQ VNNI (0% GPU)</text>
-      <text x="418" y="66" text-anchor="end" class="mono metric" fill="#6ee7b7">6,144 / 3,313 QPS</text>
+      <text x="14" y="64" class="sans tierName">31.3 GB NVMe mmap</text>
+      <text x="274" y="64" text-anchor="end" class="mono metric" fill="#fcd34d">+19.0% w/ NTA</text>
 
-      <text x="18" y="96" class="sans body">1M in 96 MiB L3 (366 GB/s); 10M @ 0.938 Recall@10.</text>
-      <text x="18" y="120" class="mono submono">AVX-512 VPOPCNTDQ + THP VPDPBUSD (DDR5-NTA).</text>
+      <text x="14" y="96" class="sans body">Qwen4 in 2.85 GB VRAM + 3.69 GB RSS.</text>
+      <text x="14" y="120" class="mono submono">b13068 · lazy_ranges · 0 swap</text>
+    </g>
+
+    <!-- Card 3: 1M / 10M RAG -->
+    <g transform="translate(608, 0)">
+      <rect width="288" height="144" rx="8" fill="#171429" stroke="#a78bfa" stroke-width="1.4"/>
+      <text x="14" y="34" class="sans tierTag" fill="#a78bfa">1M / 10M RAG</text>
+      <text x="274" y="34" text-anchor="end" class="sans hero" fill="#a78bfa">163 / 296 µs</text>
+
+      <text x="14" y="64" class="sans tierName">L3 + RaBitQ VNNI</text>
+      <text x="274" y="64" text-anchor="end" class="mono metric" fill="#c4b5fd">6,144 / 3,313 QPS</text>
+
+      <text x="14" y="96" class="sans body">1M in L3 (366 GB/s); 10M @ 0.938 R@10.</text>
+      <text x="14" y="120" class="mono submono">AVX-512 VPOPCNTDQ + VPDPBUSD</text>
     </g>
   </g>
 </svg>
