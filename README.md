@@ -5,7 +5,7 @@
 [![GPU: RTX 3070 8GB](https://img.shields.io/badge/GPU-RTX%203070%208GB-76b900.svg)](#public-repositories--benchmarks)
 [![Compositor: Hyprland](https://img.shields.io/badge/Wayland-Hyprland%20%2F%20Quickshell-2dd4bf.svg)](#public-repositories--benchmarks)
 [![35B MoE: 89.5 tok/s](https://img.shields.io/badge/35B%20MoE-89.5%20tok%2Fs-38bdf8.svg)](#public-repositories--benchmarks)
-[![Qwen4 Lazy NVMe: 48.0 tok/s](https://img.shields.io/badge/Qwen4%20Lazy%20NVMe-48.0%20tok%2Fs-f59e0b.svg)](#public-repositories--benchmarks)
+[![Qwen4 Lazy NVMe: 51.1 tok/s](https://img.shields.io/badge/Qwen4%20Lazy%20NVMe-51.1%20tok%2Fs-f59e0b.svg)](#public-repositories--benchmarks)
 [![1M / 10M RAG: 163 / 296 µs](https://img.shields.io/badge/1M%20%2F%2010M%20RAG-163%20%2F%20296%20%C2%B5s-a78bfa.svg)](#public-repositories--benchmarks)
 
 ## TL;DR
