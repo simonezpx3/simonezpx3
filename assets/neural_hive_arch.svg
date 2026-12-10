@@ -45,7 +45,7 @@
     <rect width="896" height="76" rx="8" fill="#131c2b" stroke="#38bdf8" stroke-width="1.2"/>
     <text x="20" y="33" class="sans tierTag" fill="#38bdf8">L4</text>
     <text x="74" y="32" class="sans tierName">High-Tier Orchestrator &amp; Planner</text>
-    <text x="74" y="57" class="sans tierBody">Neon / Argon Planner + Hydrogen Executor · Architecture, Multi-File Reasoning, Read-Only Contracts</text>
+    <text x="74" y="57" class="sans tierBody">Neon / Carbon Planner + Hydrogen Executor · Architecture, Multi-File Reasoning, Read-Only Contracts</text>
     <text x="878" y="32" text-anchor="end" class="mono metric" fill="#38bdf8">PROMPT CACHED</text>
     <text x="878" y="57" text-anchor="end" class="mono edgeLabel">1-Hop on N=1 fail</text>
   </g>
