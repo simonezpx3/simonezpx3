@@ -74,7 +74,7 @@
     <rect width="896" height="82" rx="8" fill="#122126" stroke="#2dd4bf" stroke-width="1.4"/>
     <text x="20" y="34" class="sans tierTag" fill="#2dd4bf">L2</text>
     <text x="74" y="33" class="sans tierName">Workstation GPU Inference &amp; Vision</text>
-    <text x="74" y="60" class="sans tierBody">RTX 3070 8 GB · llama-swap :10001 (moe35/thinkingcap 24k · qwen4-heretic 48k · heretic-v4 80k)</text>
+    <text x="74" y="60" class="sans tierBody">RTX 3070 8 GB · llama-swap :10001 (qwen4-heretic 48k primary · moe35 24k · heretic-v4 80k)</text>
     <text x="878" y="33" text-anchor="end" class="mono metric" fill="#2dd4bf">24K–80K TOK CAP</text>
     <text x="878" y="60" text-anchor="end" class="mono edgeLabel">0-tok local workers</text>
   </g>
@@ -94,7 +94,7 @@
     <rect width="896" height="76" rx="8" fill="#151821" stroke="#64748b" stroke-width="1.2"/>
     <text x="20" y="33" class="sans tierTag" fill="#cbd5e1">L0</text>
     <text x="74" y="32" class="sans tierName">Deterministic State Machine, Verification &amp; Desktop Layer</text>
-    <text x="74" y="57" class="sans tierBody">AGENTS.md (S1–S3) · ahs-tui (Textual) · Beads FPVG · bwrap · Hyprland / Quickshell</text>
+    <text x="74" y="57" class="sans tierBody">AGENTS.md (S1–S3) · Pi Agent · ahs-tui (Textual) · Beads FPVG · bwrap · Hyprland / Quickshell</text>
     <text x="878" y="32" text-anchor="end" class="mono metric" fill="#cbd5e1">FAIL-CLOSED</text>
     <text x="878" y="57" text-anchor="end" class="mono edgeLabel">secret-guard + DCG</text>
   </g>
